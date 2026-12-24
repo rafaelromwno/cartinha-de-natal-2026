@@ -81,7 +81,7 @@ section { padding: 4.5rem 1.25rem; max-width: 46rem; margin: 0 auto; }
 .gift:hover { transform: translateY(-4px) rotate(-1deg); }
 .gift strong { font: 700 1.8rem "Dancing Script", cursive; background: var(--night); border-radius: 99px; padding: .1rem 1rem; }
 .gift span { display: none; font-size: .95rem; }
-.gift.open { background: var(--cream); color: var(--ink); }
+.gift.open { grid-column: 1 / -1; min-height: 0; padding: 1.4rem 1.2rem; background: var(--cream); color: var(--ink); }
 .gift.open strong { background: none; color: var(--red); padding: 0; }
 .gift.open span { display: block; }
 
