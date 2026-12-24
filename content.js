@@ -1,6 +1,6 @@
 export const content = {
   envelope: {
-    para: "Marcião, Lilica, Helô e Bella",
+    para: "Marcião, Lilica, Helô e Bela",
     de: "Rafa e Di",
   },
 
@@ -14,7 +14,7 @@ export const content = {
   noeis: ["fotos/noel-1.png", "fotos/noel-2.png"],
 
   carta: {
-    saudacao: "Queridos Marcião, Lilica, Helô e Bella,",
+    saudacao: "Queridos Marcião, Lilica, Helô e Bela,",
     paragrafos: [
       "Mais um Natal chegou, e a gente não quis deixar essa data passar sem parar um pouquinho para escrever o quanto vocês são importantes para nós.",
       "Quando olhamos para este ano, vemos correria, conquistas e também alguns dias difíceis. Em todos eles, foi bom demais saber que tínhamos vocês por perto, com uma conversa, um abraço ou um lugar à mesa.",
@@ -40,7 +40,7 @@ export const content = {
       texto: "Seu jeito de brincar traz humor para todos os cantos, e o seu amor une a família. Você carrega uma empatia bonita, uma doçura que se percebe de longe e é referência nos estudos. Obrigado por deixar os dias mais leves.",
     },
     {
-      nome: "Bella",
+      nome: "Bela",
       texto: "A irmã mais velha que está sempre ali, ajudando no que precisa. Uma grande referência nos estudos, educada, doce e cheia de empatia. Obrigado pelo cuidado, pela parceria e pelo exemplo.",
     },
   ],

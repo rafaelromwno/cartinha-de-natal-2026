@@ -63,9 +63,6 @@ $("#celebrate").onclick = party;
 
 createSantas($("#santa-row"), content.noeis);
 
-const lights = $(".lights");
-for (let i = 0; i < 14; i++) lights.append(element("i"));
-
 for (let i = 0; i < 28; i++) {
   const flake = element("i", { textContent: "❄" });
   flake.style.cssText = `left:${Math.random() * 100}%;font-size:${8 + Math.random() * 12}px;` +
@@ -100,12 +97,13 @@ musicButton.onclick = () => setMusic(musicButton.getAttribute("aria-pressed") !=
 $("#envelope").onclick = () => {
   if ($("#envelope").classList.contains("open")) return;
   $("#envelope").classList.add("open");
+  $("#intro").classList.add("opening");
   setMusic(true);
   setTimeout(() => {
     $("#intro").classList.add("gone");
     document.body.classList.remove("closed");
     party();
-  }, 1600);
+  }, 2300);
 };
 
 createScene($("#scene"), content.fotosDaArvore.map((src, i) => src || placeholderPhoto(`Foto ${i + 1}`)));
