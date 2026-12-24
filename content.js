@@ -9,7 +9,20 @@ export const content = {
     subtitulo: "Uma cartinha nossa para vocês",
   },
 
-  fotosDaArvore: ["", "", "", "", "", "", "", ""],
+  fotosDaArvore: [
+    "fotos/arvore-1.jpg",
+    "fotos/arvore-2.jpg",
+    "fotos/arvore-3.jpg",
+    "fotos/arvore-4.jpg",
+    "fotos/arvore-5.jpg",
+    "fotos/arvore-6.jpg",
+    "fotos/arvore-7.jpg",
+    "fotos/arvore-8.jpg",
+    "fotos/arvore-9.jpg",
+    "fotos/arvore-10.jpg",
+    "fotos/arvore-11.jpg",
+    "fotos/arvore-12.jpg",
+  ],
 
   noeis: ["fotos/noel-1.png", "fotos/noel-2.png"],
 
@@ -17,9 +30,11 @@ export const content = {
     saudacao: "Queridos Marcião, Lilica, Helô e Bela,",
     paragrafos: [
       "Mais um Natal chegou, e a gente não quis deixar essa data passar sem parar um pouquinho para escrever o quanto vocês são importantes para nós.",
-      "Quando olhamos para este ano, vemos correria, conquistas e também alguns dias difíceis. Em todos eles, foi bom demais saber que tínhamos vocês por perto, com uma conversa, um abraço ou um lugar à mesa.",
+      "Este ano foi de muita correria e de muitas conquistas: do Di, do Rafa, da Bela, da Helô, do Marcião e da Lilica. E foi bom demais acompanhar cada uma delas em família.",
+      "Também teve aquela viagem em que passamos um grande susto, todos juntos. À noite, um animal na pista, e o nosso querido Dojão deu perda total. A gente sabe o quanto aquele carro era especial para você, Marcião, e como foi triste ter que se despedir dele.",
+      "Mas, como você mesmo sabe fazer tão bem, a gente escolhe olhar para o lado bom: graças a Deus, todo mundo saiu bem e estamos aqui para comemorar mais um Natal. É isso que importa.",
+      "Por maior que tenha sido a perda, material e sentimental, somos uma família. Estamos juntos para apoiar uns aos outros e reconquistar tudo de novo.",
       "Obrigado pela parceria, pelo carinho e pelo cuidado que vocês têm com a gente. Vocês abriram a casa e o coração, e fazem a gente se sentir parte da família de verdade.",
-      "Esse jeito amoroso de vocês não é pequeno. Está nos detalhes, na preocupação sincera e na alegria de ter todo mundo junto. A gente percebe, e leva isso com a gente o ano inteiro.",
       "Que este Natal seja cheio de paz e de boas risadas. Que o ano novo venha com saúde, muitos domingos juntos e histórias novas para a próxima cartinha.",
     ],
     despedida: "Com todo o nosso amor,",

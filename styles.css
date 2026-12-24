@@ -38,8 +38,8 @@ section > * { max-width: 44rem; margin-inline: auto; }
   background: var(--cream); border-radius: 8px; color: var(--red);
   font: 700 2rem "Fredoka", sans-serif; padding-top: 1.2rem;
 }
-.env-front { inset: 0; z-index: 2; border-radius: 14px; background: var(--red); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
-.env-flap { left: 0; right: 0; top: 0; height: 58%; z-index: 3; background: #e8424f; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s ease, z-index 0s .3s; }
+.env-front { inset: 0; z-index: 2; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 227' preserveAspectRatio='none'><path d='M0 8L156 116Q170 126 184 116L340 8V213Q340 227 326 227H14Q0 227 0 213Z' fill='%23d62839'/><path d='M3 222L152 126Q170 114 188 126L337 222Q333 227 326 227H14Q7 227 3 222Z' fill='%23df3244'/><path d='M3 222L152 126Q170 114 188 126L337 222' fill='none' stroke='%23b51d2e' stroke-width='1.5'/></svg>") 0 0 / 100% 100% no-repeat; }
+.env-flap { left: 0; right: 0; top: 0; height: 58%; z-index: 3; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 132' preserveAspectRatio='none'><path d='M0 14Q0 0 14 0H326Q340 0 340 14Q340 19 334 23L186 125Q170 136 154 125L6 23Q0 19 0 14Z' fill='%23e8424f'/><path d='M9 22L154 122Q170 133 186 122L331 22' fill='none' stroke='%23f4707a' stroke-width='1.5'/></svg>") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 4px 4px #0004); transform-origin: top; transition: transform .6s ease, z-index 0s .3s; }
 .env-seal { left: 50%; top: 56%; z-index: 4; translate: -50% -50%; width: 3.8rem; height: 3.8rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.9rem; color: #8f1525; background: var(--gold); box-shadow: 0 4px 0 #c6901f; transition: opacity .3s; }
 #intro p { transition: opacity .25s; }
 #intro.opening p { opacity: 0; animation: none; }
@@ -104,6 +104,7 @@ section > * { max-width: 44rem; margin-inline: auto; }
 #gifts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; align-items: start; padding-top: .8rem; }
 .gift { position: relative; min-height: 10rem; padding: 1rem; border: 0; border-radius: 18px; color: var(--cream); background: linear-gradient(90deg, transparent 43%, var(--gold) 43% 57%, transparent 57%), var(--green); display: grid; place-content: center; justify-items: center; gap: .6rem; box-shadow: 0 8px 0 #0003; }
 .gift::before { content: "🎀"; position: absolute; top: -1.5rem; left: 50%; translate: -50% 0; font-size: 2.4rem; }
+.gift:first-child::before { content: "🍆"; }
 .gift:not(.open) { animation: wiggle 2.8s infinite; }
 .gift:nth-child(2) { animation-delay: .5s; }
 .gift:nth-child(3) { animation-delay: 1s; }

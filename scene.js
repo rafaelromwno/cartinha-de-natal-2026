@@ -83,7 +83,7 @@ function photoOrnaments(sources) {
     const texture = loader.load(src);
     texture.colorSpace = THREE.SRGBColorSpace;
     const frame = new THREE.Group();
-    frame.scale.setScalar(1.2);
+    frame.scale.setScalar(1.08);
     frame.add(mesh(new THREE.BoxGeometry(0.82, 0.92, 0.05), material("#fbf4e6")));
     const photo = mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshBasicMaterial({ map: texture }), 0, 0.05, 0.03);
     frame.add(photo);
@@ -109,15 +109,65 @@ function chocotone() {
   return group;
 }
 
-function gift(size, color, x, z) {
+function gift(size, color, ribbonColor, x, z) {
   const group = new THREE.Group();
-  const ribbon = material("#e8c27a", { metalness: 0.3 });
-  group.add(mesh(new THREE.BoxGeometry(size, size * 0.75, size), material(color), 0, size * 0.375, 0));
-  group.add(mesh(new THREE.BoxGeometry(size * 1.02, size * 0.77, size * 0.16), ribbon, 0, size * 0.375, 0));
-  group.add(mesh(new THREE.BoxGeometry(size * 0.16, size * 0.77, size * 1.02), ribbon, 0, size * 0.375, 0));
-  group.position.set(x, 0, z);
-  group.rotation.y = random(-0.5, 0.5);
+  const ribbon = material(ribbonColor, { metalness: 0.35, roughness: 0.35 });
+  const height = size * random(0.7, 1.05);
+  group.add(mesh(new THREE.BoxGeometry(size, height, size), material(color), 0, height / 2, 0));
+  group.add(mesh(new THREE.BoxGeometry(size * 1.03, height * 1.02, size * 0.16), ribbon, 0, height / 2, 0));
+  group.add(mesh(new THREE.BoxGeometry(size * 0.16, height * 1.02, size * 1.03), ribbon, 0, height / 2, 0));
+  const loop = new THREE.TorusGeometry(size * 0.16, size * 0.055, 8, 20);
+  [-1, 1].forEach((side) => {
+    const bow = mesh(loop, ribbon, side * size * 0.15, height + size * 0.09, 0);
+    bow.rotation.y = side * 0.5;
+    group.add(bow);
+  });
+  group.position.set(x, -0.6, z);
+  group.rotation.y = random(-0.6, 0.6);
   return group;
+}
+
+function gifts() {
+  const boxes = ["#d62839", "#2f8f5b", "#2b59c3", "#f2a900", "#8e44ad", "#e86a92", "#fff8ea"];
+  const ribbons = ["#ffc94a", "#fff8ea", "#d62839"];
+  const rings = [{ count: 11, radius: 2.15, size: [0.5, 0.75] }, { count: 13, radius: 2.75, size: [0.28, 0.45] }];
+  let index = 0;
+  return rings.flatMap(({ count, radius, size }, ring) => Array.from({ length: count }, (_, i) => {
+    const angle = ((i + ring * 0.5) / count) * Math.PI * 2;
+    const color = boxes[index % boxes.length];
+    const ribbon = ribbons.filter((option) => option !== color)[index++ % 2];
+    return gift(random(...size), color, ribbon, Math.sin(angle) * radius, Math.cos(angle) * radius);
+  }));
+}
+
+function baubles() {
+  const geometry = new THREE.SphereGeometry(0.11, 16, 12);
+  const materials = ["#d62839", "#ffc94a", "#4aa8ff", "#ff7ab6", "#fff3d6"]
+    .map((color) => material(color, { metalness: 0.55, roughness: 0.2, emissive: color, emissiveIntensity: 0.25 }));
+  return Array.from({ length: 55 }, (_, i) => {
+    const y = 0.3 + (i / 55) * (TREE_HEIGHT - 1);
+    const angle = i * 2.4 + 1.2;
+    const radius = radiusAt(y) * 0.95;
+    return mesh(geometry, materials[i % materials.length], Math.sin(angle) * radius, y, Math.cos(angle) * radius);
+  });
+}
+
+function candyCane(x, z) {
+  const curve = new THREE.CatmullRomCurve3([
+    [0, 0, 0], [0, 0.55, 0], [0, 0.9, 0], [0.1, 1.08, 0], [0.28, 1.06, 0], [0.34, 0.9, 0],
+  ].map(([px, py, pz]) => new THREE.Vector3(px, py, pz)));
+  const stripes = Object.assign(document.createElement("canvas"), { width: 64, height: 8 });
+  const ctx = stripes.getContext("2d");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, 64, 8);
+  ctx.fillStyle = "#d62839";
+  ctx.fillRect(0, 0, 32, 8);
+  const texture = new THREE.CanvasTexture(stripes);
+  texture.wrapS = THREE.RepeatWrapping;
+  texture.repeat.x = 7;
+  const cane = mesh(new THREE.TubeGeometry(curve, 40, 0.07, 10), new THREE.MeshStandardMaterial({ map: texture }), x, -0.6, z);
+  cane.rotation.y = random(-1, 1);
+  return cane;
 }
 
 function snow(map) {
@@ -144,11 +194,14 @@ export function createScene(canvas, photos) {
 
   const tree = new THREE.Group();
   const frames = photoOrnaments(photos);
-  tree.add(foliage(glow), lights(glow), star(), ...frames);
+  const twinkle = lights(glow);
+  const topper = star();
+  const presents = gifts();
+  tree.add(foliage(glow), twinkle, topper, ...baubles(), ...frames, ...presents);
   tree.add(mesh(new THREE.CylinderGeometry(0.25, 0.32, 0.7, 16), material("#5a3a22"), 0, -0.2, 0));
-  tree.add(gift(0.8, "#a8232f", -1.6, 1.3), gift(0.55, "#2f6b4a", -0.8, 2), gift(0.65, "#2c4a7c", 1.9, -0.6));
+  [0.9, 2.5, 4.1, 5.6].forEach((angle) => tree.add(candyCane(Math.sin(angle) * 2.5, Math.cos(angle) * 2.5)));
   const panettone = chocotone();
-  panettone.position.set(1.25, -0.5, 1.9);
+  panettone.position.set(1.0, -0.6, 2.7);
   tree.add(panettone);
   tree.position.y = -0.1;
   const snowfall = snow(glow);
@@ -188,6 +241,13 @@ export function createScene(canvas, photos) {
       spin *= 0.95;
       tree.rotation.y += spin + delta * 0.2;
     }
+    const time = clock.elapsedTime;
+    twinkle.material.size = 0.2 + Math.sin(time * 5) * 0.06;
+    topper.rotation.y += delta * 1.5;
+    presents.forEach((present, i) => {
+      present.position.y = -0.6 + Math.max(0, Math.sin(time * 2.4 + i * 1.7) - 0.8) * 1.4;
+    });
+    frames.forEach((frame) => { frame.rotation.y = -tree.rotation.y; });
     const flakes = snowfall.geometry.attributes.position;
     for (let i = 0; i < flakes.count; i++) {
       const y = flakes.getY(i) - delta * 0.6;
