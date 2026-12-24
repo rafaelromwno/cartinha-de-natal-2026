@@ -7,12 +7,13 @@
   <meta name="theme-color" content="#0b1730">
   <title>Uma cartinha de Natal</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Fredoka:wght@500;700&family=Nunito:wght@400;700&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm"
+      "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm",
+      "animejs": "https://cdn.jsdelivr.net/npm/animejs@4.0.2/+esm"
     } }
   </script>
 </head>
@@ -32,6 +33,8 @@
 
   <button id="music" type="button" aria-pressed="false">♪ música</button>
 
+  <div id="snow" aria-hidden="true"></div>
+
   <main>
     <section id="hero">
       <canvas id="scene" aria-label="Árvore de Natal em 3D com fotos"></canvas>
@@ -42,9 +45,20 @@
       <p class="hero-hint">arraste para girar<br>↓ role para ler a cartinha</p>
     </section>
 
+    <section id="santas">
+      <div class="lights" aria-hidden="true"></div>
+      <h2>Os ajudantes do Noel chegaram!</h2>
+      <p class="lead">toque neles 👇</p>
+      <div id="santa-row"></div>
+    </section>
+
     <section id="letter">
       <h2>A cartinha</h2>
-      <article id="paper"></article>
+      <div class="paper-wrap">
+        <span class="sticker s1" aria-hidden="true">🎄</span>
+        <span class="sticker s2" aria-hidden="true">🍫</span>
+        <article id="paper"></article>
+      </div>
     </section>
 
     <section id="notes">

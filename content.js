@@ -11,6 +11,8 @@ export const content = {
 
   fotosDaArvore: ["", "", "", "", "", "", "", ""],
 
+  noeis: ["fotos/noel-1.png", "fotos/noel-2.png"],
+
   carta: {
     saudacao: "Queridos Marcião, Lilica, Helô e Bella,",
     paragrafos: [

@@ -1,4 +1,6 @@
 import confetti from "canvas-confetti";
+import { animate, stagger } from "animejs";
+import { createSantas } from "./santas.js";
 import { content } from "./content.js";
 import { createScene } from "./scene.js";
 import { createMusic } from "./music.js";
@@ -51,11 +53,41 @@ content.recados.forEach((note) => {
     element("strong", { textContent: note.nome }),
     element("span", { textContent: note.texto }));
   gift.onclick = () => {
-    if (gift.classList.toggle("open")) party();
+    const opened = gift.classList.toggle("open");
+    if (opened) party();
+    if (!calm) animate(gift, { scale: [0.8, 1], rotate: [opened ? -5 : 4, 0], duration: 800, ease: "outElastic(1, .5)" });
   };
   $("#gifts").append(gift);
 });
 $("#celebrate").onclick = party;
+
+createSantas($("#santa-row"), content.noeis);
+
+const lights = $(".lights");
+for (let i = 0; i < 14; i++) lights.append(element("i"));
+
+for (let i = 0; i < 28; i++) {
+  const flake = element("i", { textContent: "❄" });
+  flake.style.cssText = `left:${Math.random() * 100}%;font-size:${8 + Math.random() * 12}px;` +
+    `animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+  $("#snow").append(flake);
+}
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const popIn = new IntersectionObserver((entries) => {
+  const arriving = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
+  if (!arriving.length) return;
+  arriving.forEach((node) => popIn.unobserve(node));
+  animate(arriving, {
+    opacity: [0, 1],
+    translateY: [50, 0],
+    scale: [0.85, 1],
+    delay: stagger(110),
+    duration: 900,
+    ease: "outBack",
+  });
+}, { threshold: 0.15 });
+if (!calm) document.querySelectorAll("h2, .lead, .santa, #paper p, .gift, .video-placeholder").forEach((node) => popIn.observe(node));
 
 const music = createMusic();
 const musicButton = $("#music");
