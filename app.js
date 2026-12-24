@@ -84,7 +84,7 @@ const popIn = new IntersectionObserver((entries) => {
     ease: "outBack",
   });
 }, { threshold: 0.15 });
-if (!calm) document.querySelectorAll("h2, .lead, .santa, #paper p, .gift, .video-placeholder").forEach((node) => popIn.observe(node));
+if (!calm) document.querySelectorAll("h2, .lead, .santa, #paper p, .gift, #retro-video").forEach((node) => popIn.observe(node));
 
 const music = createMusic();
 const musicButton = $("#music");
@@ -93,6 +93,7 @@ function setMusic(on) {
   musicButton.setAttribute("aria-pressed", String(on));
 }
 musicButton.onclick = () => setMusic(musicButton.getAttribute("aria-pressed") !== "true");
+$("#retro-video").addEventListener("play", () => setMusic(false));
 
 $("#envelope").onclick = () => {
   if ($("#envelope").classList.contains("open")) return;

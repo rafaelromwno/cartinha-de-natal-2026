@@ -116,7 +116,7 @@ section > * { max-width: 44rem; margin-inline: auto; }
 .gift.open span { display: block; }
 
 #video { text-align: center; padding-bottom: 8rem; }
-.video-placeholder { aspect-ratio: 16 / 9; display: grid; place-content: center; font-size: 1.2rem; font-weight: 700; border: 3px dashed var(--gold); border-radius: 24px; margin-bottom: 2rem; }
+#retro-video { display: block; width: min(100%, 22rem); aspect-ratio: 9 / 16; margin-bottom: 2rem; border-radius: 24px; border: 3px solid var(--gold); background: #000; }
 #celebrate { padding: .9rem 1.8rem; border-radius: 99px; border: 0; background: var(--gold); color: var(--night); font: 700 1.2rem "Fredoka", sans-serif; box-shadow: 0 6px 0 #c6901f; }
 #celebrate:active { translate: 0 4px; box-shadow: 0 2px 0 #c6901f; }
 
