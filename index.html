@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="theme-color" content="#0b1730">
+  <title>Uma cartinha de Natal</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "canvas-confetti": "https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/+esm"
+    } }
+  </script>
+</head>
+<body class="closed">
+  <div id="intro">
+    <p class="intro-hint">Chegou uma cartinha para você</p>
+    <button id="envelope" type="button" aria-label="Abrir a cartinha">
+      <span class="env-back"></span>
+      <span class="env-paper">Feliz Natal</span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-seal">❄</span>
+    </button>
+    <p>Para <strong id="env-to"></strong><br>De <span id="env-from"></span></p>
+    <p class="intro-tap">toque no envelope</p>
+  </div>
+
+  <button id="music" type="button" aria-pressed="false">♪ música</button>
+
+  <main>
+    <section id="hero">
+      <canvas id="scene" aria-label="Árvore de Natal em 3D com fotos"></canvas>
+      <header>
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </header>
+      <p class="hero-hint">arraste para girar · toque numa foto<br>↓ role para continuar</p>
+    </section>
+
+    <section id="retro">
+      <h2>Nosso 2026</h2>
+      <ol id="timeline"></ol>
+    </section>
+
+    <section id="letter">
+      <h2>A cartinha</h2>
+      <div id="book"></div>
+      <div class="book-nav">
+        <button type="button" id="prev">← voltar</button>
+        <span id="page-count"></span>
+        <button type="button" id="next">virar →</button>
+      </div>
+    </section>
+
+    <section id="notes">
+      <h2>Um presente para cada um</h2>
+      <p class="lead">Abra o seu</p>
+      <div id="gifts"></div>
+    </section>
+
+    <section id="video">
+      <h2>E ainda tem mais...</h2>
+      <div class="video-placeholder">🎬<br>Nossa retrospectiva em vídeo<br><small>em breve</small></div>
+      <button type="button" id="celebrate">Feliz Natal! 🎉</button>
+    </section>
+  </main>
+
+  <dialog id="lightbox">
+    <img alt="Foto ampliada">
+    <form method="dialog"><button>fechar</button></form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
