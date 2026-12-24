@@ -27,58 +27,18 @@ function placeholderPhoto(label) {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
-const lightbox = $("#lightbox");
-function showPhoto(src) {
-  lightbox.querySelector("img").src = src;
-  lightbox.showModal();
-}
-
 $("#env-to").textContent = content.envelope.para;
 $("#env-from").textContent = content.envelope.de;
 $("#title").textContent = content.hero.titulo;
 $("#subtitle").textContent = content.hero.subtitulo;
 
-const revealOnScroll = new IntersectionObserver((entries) => {
-  entries.filter((entry) => entry.isIntersecting).forEach((entry) => entry.target.classList.add("seen"));
-}, { threshold: 0.2 });
-
-content.retrospectiva.forEach((moment) => {
-  const src = moment.foto || placeholderPhoto(moment.titulo);
-  const photo = element("button", { type: "button", className: "polaroid", onclick: () => showPhoto(src) },
-    element("img", { src, alt: moment.titulo }));
-  const item = element("li", {},
-    element("p", { className: "when", textContent: moment.quando }),
-    element("h3", { textContent: moment.titulo }),
-    element("p", { textContent: moment.texto }),
-    photo);
-  $("#timeline").append(item);
-  revealOnScroll.observe(item);
-});
-
-const pages = content.carta.map((page, i) => {
-  const node = element("article", { className: "page" },
-    element("h3", { textContent: page.titulo }),
-    ...page.paragrafos.map((text) => element("p", { textContent: text })));
-  if (page.assinatura) node.append(element("p", { className: "signature", textContent: page.assinatura }));
-  node.style.zIndex = content.carta.length - i;
-  return node;
-});
-$("#book").append(...pages);
-
-let currentPage = 0;
-function turnTo(index) {
-  currentPage = Math.max(0, Math.min(pages.length - 1, index));
-  pages.forEach((page, i) => {
-    page.classList.toggle("flipped", i < currentPage);
-    page.inert = i !== currentPage;
-  });
-  $("#prev").disabled = currentPage === 0;
-  $("#next").disabled = currentPage === pages.length - 1;
-  $("#page-count").textContent = `${currentPage + 1} de ${pages.length}`;
-}
-$("#prev").onclick = () => turnTo(currentPage - 1);
-$("#next").onclick = () => turnTo(currentPage + 1);
-turnTo(0);
+const letter = content.carta;
+$("#paper").append(
+  element("p", { className: "salutation", textContent: letter.saudacao }),
+  ...letter.paragrafos.map((text) => element("p", { textContent: text })),
+  element("p", { className: "farewell", textContent: letter.despedida }),
+  element("p", { className: "signature", textContent: letter.assinatura }),
+);
 
 const party = () => confetti({
   particleCount: 140, spread: 90, origin: { y: 0.65 }, zIndex: 40,
@@ -116,4 +76,4 @@ $("#envelope").onclick = () => {
   }, 1600);
 };
 
-createScene($("#scene"), content.fotosDaArvore.map((src, i) => src || placeholderPhoto(`Foto ${i + 1}`)), showPhoto);
+createScene($("#scene"), content.fotosDaArvore.map((src, i) => src || placeholderPhoto(`Foto ${i + 1}`)));

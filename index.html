@@ -39,22 +39,12 @@
         <h1 id="title"></h1>
         <p id="subtitle"></p>
       </header>
-      <p class="hero-hint">arraste para girar · toque numa foto<br>↓ role para continuar</p>
-    </section>
-
-    <section id="retro">
-      <h2>Nosso 2026</h2>
-      <ol id="timeline"></ol>
+      <p class="hero-hint">arraste para girar<br>↓ role para ler a cartinha</p>
     </section>
 
     <section id="letter">
       <h2>A cartinha</h2>
-      <div id="book"></div>
-      <div class="book-nav">
-        <button type="button" id="prev">← voltar</button>
-        <span id="page-count"></span>
-        <button type="button" id="next">virar →</button>
-      </div>
+      <article id="paper"></article>
     </section>
 
     <section id="notes">
@@ -69,11 +59,6 @@
       <button type="button" id="celebrate">Feliz Natal! 🎉</button>
     </section>
   </main>
-
-  <dialog id="lightbox">
-    <img alt="Foto ampliada">
-    <form method="dialog"><button>fechar</button></form>
-  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

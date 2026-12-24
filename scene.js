@@ -86,7 +86,6 @@ function photoOrnaments(sources) {
     frame.scale.setScalar(1.2);
     frame.add(mesh(new THREE.BoxGeometry(0.82, 0.92, 0.05), material("#fbf4e6")));
     const photo = mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshBasicMaterial({ map: texture }), 0, 0.05, 0.03);
-    photo.userData.src = src;
     frame.add(photo);
     frame.position.set(Math.sin(angle) * radius, y, Math.cos(angle) * radius);
     frame.rotation.set(0, angle, random(-0.12, 0.12));
@@ -131,7 +130,7 @@ function snow(map) {
   return points(positions, colors, 0.09, map);
 }
 
-export function createScene(canvas, photos, onPhoto) {
+export function createScene(canvas, photos) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene();
@@ -169,9 +168,8 @@ export function createScene(canvas, photos, onPhoto) {
 
   let drag;
   let spin = 0;
-  const raycaster = new THREE.Raycaster();
   canvas.addEventListener("pointerdown", (event) => {
-    drag = { x: event.clientX, startX: event.clientX, startY: event.clientY };
+    drag = { x: event.clientX };
   });
   canvas.addEventListener("pointermove", (event) => {
     if (!drag) return;
@@ -179,19 +177,8 @@ export function createScene(canvas, photos, onPhoto) {
     tree.rotation.y += spin;
     drag.x = event.clientX;
   });
-  canvas.addEventListener("pointercancel", () => { drag = undefined; });
-  canvas.addEventListener("pointerup", (event) => {
-    const tapped = drag && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < 8;
-    drag = undefined;
-    if (!tapped) return;
-    const box = canvas.getBoundingClientRect();
-    const pointer = new THREE.Vector2(
-      ((event.clientX - box.left) / box.width) * 2 - 1,
-      -((event.clientY - box.top) / box.height) * 2 + 1,
-    );
-    raycaster.setFromCamera(pointer, camera);
-    const hit = raycaster.intersectObjects(tree.children.filter((child) => child.isGroup || child.isMesh))[0];
-    if (hit?.object.userData.src) onPhoto(hit.object.userData.src);
+  ["pointerup", "pointercancel", "pointerleave"].forEach((type) => {
+    canvas.addEventListener(type, () => { drag = undefined; });
   });
 
   const clock = new THREE.Clock();
