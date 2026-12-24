@@ -1,6 +1,6 @@
 export const content = {
   envelope: {
-    para: "Marcião, Lilica, Helô e Bela",
+    para: "Marcião, Lilica, Helô e Bella",
     de: "Rafa e Di",
   },
 
@@ -27,10 +27,10 @@ export const content = {
   noeis: ["fotos/noel-1.png", "fotos/noel-2.png"],
 
   carta: {
-    saudacao: "Queridos Marcião, Lilica, Helô e Bela,",
+    saudacao: "Queridos Marcião, Lilica, Helô e Bella,",
     paragrafos: [
       "Mais um Natal chegou, e a gente não quis deixar essa data passar sem parar um pouquinho para escrever o quanto vocês são importantes para nós.",
-      "Este ano foi de muita correria e de muitas conquistas: do Di, do Rafa, da Bela, da Helô, do Marcião e da Lilica. E foi bom demais acompanhar cada uma delas em família.",
+      "Este ano foi de muita correria e de muitas conquistas: do Di, do Rafa, da Bella, da Helô, do Marcião e da Lilica. E foi bom demais acompanhar cada uma delas em família.",
       "Também teve aquela viagem em que passamos um grande susto, todos juntos. À noite, um animal na pista, e o nosso querido Dojão deu perda total. A gente sabe o quanto aquele carro era especial para você, Marcião, e como foi triste ter que se despedir dele.",
       "Mas, como você mesmo sabe fazer tão bem, a gente escolhe olhar para o lado bom: graças a Deus, todo mundo saiu bem e estamos aqui para comemorar mais um Natal. É isso que importa.",
       "Por maior que tenha sido a perda, material e sentimental, somos uma família. Estamos juntos para apoiar uns aos outros e reconquistar tudo de novo.",
@@ -55,7 +55,7 @@ export const content = {
       texto: "Seu jeito de brincar traz humor para todos os cantos, e o seu amor une a família. Você carrega uma empatia bonita, uma doçura que se percebe de longe e é referência nos estudos. Obrigado por deixar os dias mais leves.",
     },
     {
-      nome: "Bela",
+      nome: "Bella",
       texto: "A irmã mais velha que está sempre ali, ajudando no que precisa. Uma grande referência nos estudos, educada, doce e cheia de empatia. Obrigado pelo cuidado, pela parceria e pelo exemplo.",
     },
   ],
